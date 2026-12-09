@@ -1,7 +1,12 @@
 <!doctype html>
 <html lang="pt-PT">
 <head>
-  <!-- Meta Pixel Code -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Caderno de Medicina — Página de Vendas Portugal</title>
+<!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -18,11 +23,6 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1475382297295419&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
-<title>Caderno de Medicina — Página de Vendas Portugal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -70,7 +70,6 @@ section{padding:64px 0}
 .buy,.launch-cta{animation:ctaPulse 2.2s ease-in-out infinite}
 @keyframes ctaPulse{0%,100%{transform:scale(1);box-shadow:0 14px 30px var(--ps,rgba(245,158,11,.4))}50%{transform:scale(1.04);box-shadow:0 24px 52px var(--ps,rgba(245,158,11,.4))}}
 .buy:hover,.buy:focus-visible,.launch-cta:hover,.launch-cta:focus-visible,.buy:active,.launch-cta:active{animation:none}
-body.expired .buy,body.expired .launch-cta{animation:none!important}
 @media(prefers-reduced-motion:reduce){.buy,.launch-cta{animation:none}}
 .kicker{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
 .kicker::before{content:"";width:34px;height:2px;background:var(--teal);display:inline-block}
@@ -248,13 +247,6 @@ h2.title.left{text-align:left}
 .plan .off{font-weight:800}
 .plan-premium .off{color:#fde68a}
 .plan-note{text-align:center;color:var(--muted);margin-top:18px;font-weight:600}
-.expired-note{display:none;max-width:920px;margin:26px auto 0;background:#fef2f2;border:2px solid var(--coral);color:#7f1d1d;border-radius:16px;padding:18px 22px;text-align:center;font-weight:600}
-body.expired .expired-note{display:block}
-.ended-label{display:none;font-weight:800;color:var(--coral);margin:10px 0 0}
-body.expired .ended-label{display:block}
-.plan-premium .ended-label{color:#fecaca}
-body.expired .launch-amount{text-decoration:line-through;opacity:.55}
-body.expired .plan-premium .off{display:none}
 /* GUARANTEE */
 .guarantee-wrap{display:grid;grid-template-columns:190px 1fr;gap:40px;align-items:center;max-width:880px;margin:0 auto}
 .seal15{width:190px;height:190px}
@@ -519,13 +511,11 @@ footer.site{padding:36px 0 110px;text-align:center;color:var(--muted);font-size:
   <div class="wrap">
     <h2 class="title">Escolhe o teu plano — <em>pagamento único</em></h2>
     <p class="lead">Sem mensalidades. Sem renovações escondidas. Pagas uma vez e é teu para sempre.</p>
-    <div class="expired-note" role="alert">⏰ <strong>A oferta de lançamento terminou.</strong> Os preços promocionais de 7,90€ (Básico) e 14,90€ (Premium) já não estão disponíveis.</div>
     <div class="plans">
       <article class="plan plan-basic">
         <h3>Básico</h3>
         <p style="margin:6px 0 0">Para começares a organizar o estudo</p>
         <p class="price" style="margin-top:16px"><span class="launch-amount">7,90€</span> <small>pagamento único</small></p>
-        <p class="ended-label">Oferta terminada</p>
         <ul>
           <li>Resumos das 37 cadeiras</li>
           <li>Flashcards essenciais</li>
@@ -542,7 +532,6 @@ footer.site{padding:36px 0 110px;text-align:center;color:var(--muted);font-size:
         <h3 style="color:#fff">Premium Completo</h3>
         <p style="margin:6px 0 0;color:#c8f5e3">Tudo incluído. A experiência completa, sem limites.</p>
         <p class="price" style="margin-top:16px;color:#fff"><span class="launch-amount">14,90€</span> <small style="color:#c8f5e3">pagamento único</small></p>
-        <p class="ended-label">Oferta terminada</p>
         <p class="off">Valor total real: 155€ (caderno 39€ + 5 bónus 116€) — hoje poupas 140,10€</p>
         <ul>
           <li><span><strong>3.265 resumos</strong> das 37 cadeiras</span></li>
@@ -677,43 +666,19 @@ document.querySelectorAll('.flip').forEach(function(card){
 window.addEventListener('scroll',function(){
   document.querySelector('.sticky').classList.toggle('show', window.scrollY>650);
 },{passive:true});
-var DEADLINE_KEY = 'cadernoMedicinaDeadline';
-var deadline = 0;
-try{ deadline = parseInt(localStorage.getItem(DEADLINE_KEY), 10) || 0; }catch(e){ deadline = 0; }
-if(!deadline || isNaN(deadline)){
-  deadline = Date.now() + 24*60*60*1000;
-  try{ localStorage.setItem(DEADLINE_KEY, String(deadline)); }catch(e){}
-}
-var timer = null;
-function expireOffer(){
-  if(timer){ clearInterval(timer); timer = null; }
-  document.getElementById('countdown').textContent = 'TERMINADA';
-  document.getElementById('topbar-msg').textContent = '⏰ OFERTA TERMINADA — o preço de lançamento já não está disponível';
-  document.body.classList.add('expired');
-  var note = document.getElementById('plan-note');
-  if(note){ note.textContent = 'A oferta de lançamento terminou — os preços promocionais já não estão disponíveis.'; }
-  var sp = document.getElementById('sticky-price');
-  if(sp){ sp.textContent = 'Oferta terminada'; }
-  var ss = document.getElementById('sticky-sub');
-  if(ss){ ss.textContent = 'Preço de lançamento indisponível'; }
-  document.querySelectorAll('.buy, .launch-cta').forEach(function(b){
-    b.textContent = 'Oferta terminada';
-    b.setAttribute('aria-disabled', 'true');
-    b.removeAttribute('href');
-    b.style.pointerEvents = 'none';
-    b.style.opacity = '.55';
-    b.style.boxShadow = 'none';
-    b.style.animation = 'none';
-  });
-}
+var OFFER_MS = 24*60*60*1000;
+var deadline = Date.now() + OFFER_MS;
 function tick(){
   var diff = deadline - Date.now();
-  if(diff <= 0){ expireOffer(); return; }
+  if(diff <= 0){
+    deadline = Date.now() + OFFER_MS;
+    diff = deadline - Date.now();
+  }
   var h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
   document.getElementById('countdown').textContent = String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
 tick();
-if(!document.body.classList.contains('expired')){ timer = setInterval(tick,1000); }
+setInterval(tick,1000);
 </script>
 </body>
 </html>
