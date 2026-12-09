@@ -624,7 +624,7 @@ footer.site{padding:36px 0 110px;text-align:center;color:var(--muted);font-size:
 <div class="sticky"><div><b id="sticky-price">Premium · <span class="launch-amount">14,90€</span></b><br><small id="sticky-sub" style="color:var(--muted)">★ Mais Vendido · pagamento único</small></div><a class="btn btn-primary buy" href="#planos" data-plan="premium" style="min-height:48px;padding:12px 20px">Comprar →</a></div>
 
 <script>
-var CHECKOUT = { basico: "", premium: "" };
+var CHECKOUT = { basico: "https://pay.hotmart.com/D108851150B?off=8e3zjd5u", premium: "https://pay.hotmart.com/D108851150B?off=xjr59vh9" };
 document.querySelectorAll('.buy').forEach(function(b){
   var plan = b.getAttribute('data-plan');
   if(CHECKOUT[plan]){ b.setAttribute('href', CHECKOUT[plan]); }
